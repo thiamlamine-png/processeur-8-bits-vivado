@@ -1,11 +1,11 @@
 # Run from this directory with:
-# vivado -mode batch -source run_exercices_1_4.tcl
+# vivado -mode batch -source run_exercices_1_5.tcl
 set root_dir [file dirname [file normalize [info script]]]
 set project_dir [file join $root_dir vivado_project]
-set project_file [file join $project_dir tp_exercices_1_4.xpr]
+set project_file [file join $project_dir tp_exercices_1_5.xpr]
 set results_dir [file join $root_dir results]
 set waves_dir [file join $root_dir waves]
-set summary_file [file join $root_dir validation_exercices_1_4.txt]
+set summary_file [file join $root_dir validation_exercices_1_5.txt]
 
 file mkdir $results_dir
 file mkdir $waves_dir
@@ -37,7 +37,7 @@ set gcc_bin [lindex $gcc_candidates 0]
 if {![file exists [file join $gcc_bin gcc.exe]]} { fail_run "gcc.exe introuvable dans $gcc_bin." }
 set ::env(GCC_SIM_EXE_PATH) $gcc_bin
 
-create_project -force tp_exercices_1_4 $project_dir -part xc7z010clg400-1
+create_project -force tp_exercices_1_5 $project_dir -part xc7z010clg400-1
 set_property target_language VHDL [current_project]
 set_property simulator_language VHDL [current_project]
 set_property source_mgmt_mode None [current_project]
@@ -76,7 +76,7 @@ set tests [list \
     [list tb_adders ex2_validation.txt ex2_adders] \
     [list tb_counters ex3_validation.txt ex3_counters] \
     [list tb_ram ex4_validation.txt ex4_ram]]
-set run_dir [file join $project_dir tp_exercices_1_4.sim sim_1 behav xsim]
+set run_dir [file join $project_dir tp_exercices_1_5.sim sim_1 behav xsim]
 
 foreach test $tests {
     lassign $test tb result_name wave_name

@@ -1,0 +1,9 @@
+Vivado=2022.2
+Project=C:/Users/Mouhamed Thiam/Documents/Codex/2026-12-11/as-x20/outputs/Processeur_8bits_Vivado/exercices_1_5/exercice5_processeur/vivado_project/processeur_8bits.xpr
+Simulator=XSim
+GCC=C:/Xilinx/Vivado/2022.2/tps/mingw/6.2.0/win64.o/nt/bin
+Testbench=C:/Users/Mouhamed Thiam/Documents/Codex/2026-12-11/as-x20/outputs/Processeur_8bits_Vivado/exercices_1_5/exercice5_processeur/vivado_project/sim/tb_cpu8.vhd
+launch_rc=0
+launch_result=
+simulation_result=PASS
+simulation_transcript=C:/Users/Mouhamed Thiam/Documents/Codex/2026-12-11/as-x20/outputs/Processeur_8bits_Vivado/validation_transcript.txt

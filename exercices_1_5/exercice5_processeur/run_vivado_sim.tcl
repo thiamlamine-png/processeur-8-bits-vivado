@@ -2,8 +2,9 @@
 set root_dir [file dirname [file normalize [info script]]]
 set project_dir [file join $root_dir vivado_project]
 set project_file [file join $project_dir processeur_8bits.xpr]
-set diagnostic_file [file join $root_dir vivado_sim_diagnostics.txt]
-set transcript_file [file join $root_dir validation_transcript.txt]
+set diagnostic_file [file join $root_dir results vivado_sim_diagnostics.txt]
+set transcript_file [file join $root_dir results validation_transcript.txt]
+file mkdir [file join $root_dir results]
 
 proc fail_simulation {message} {
     puts stderr "ECHEC_SIMULATION: $message"
