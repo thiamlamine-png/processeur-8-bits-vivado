@@ -50,7 +50,7 @@ L’additionneur 4 bits est constitué de quatre additionneurs complets en casca
 
 ## Exercice 3 — Compteurs
 
-Le compteur modulo 16 est un compteur binaire de 4 bits incrémenté sur front montant. Son reset actif à 1 est synchrone. La variante modulo 10 revient à zéro après la valeur 9. L’horloge du banc a une période de 10 ns; le banc vérifie 21 périodes de comptage, le retour modulo 10, le reset et la reprise du comptage.
+Le compteur modulo 16 est un compteur binaire de 4 bits incrémenté sur front montant. Il possède 2^4 = 16 états et parcourt la séquence complète **0000 → 0001 → ... → 1111 → 0000**. Son reset actif à 1 est synchrone. La variante modulo 10 revient à zéro après la valeur 9. L’horloge du banc a une période de 10 ns; le banc vérifie 21 périodes de comptage, le retour modulo 10, le reset et la reprise du comptage.
 
 ![Chronogramme Vivado des compteurs modulo 16 et modulo 10](exercices_1_5/screenshots/ex3_counters.jpg)
 
