@@ -1,4 +1,68 @@
-# Rapport technique — processeur élémentaire 8 bits
+# Rapport technique — TP VHDL et Vivado (exercices 1 à 5)
+
+## Résumé des validations
+
+| Exercice | Réalisation et contrôles | Résultat |
+|---|---|---|
+| 1 | Multiplexeur 4:1, extension 8:1; 64 combinaisons du 4:1 et huit sélections du 8:1 | Validé |
+| 2 | Additionneur complet exhaustif et additionneur ripple 4 bits sur cinq couples | Validé |
+| 3 | Compteurs modulo 16 et 10, reset synchrone, horloge 10 ns et 21 périodes contrôlées | Validé |
+| 4 | RAM 16×8, maintien lorsque WE=0 et extension 32×16 testée à l’adresse 31 | Validé |
+| 5 | Processeur 8 bits : LOAD, ADD, SUB, AND, OR, STORE et HALT | Validé |
+
+## Exercice 1 — Multiplexeur 4:1 et extension 8:1
+
+Le multiplexeur 4:1 transmet à la sortie Y l’entrée Ei sélectionnée par les bits S1S0.
+
+| S1S0 | Sortie |
+|---|---|
+| 00 | Y = E0 |
+| 01 | Y = E1 |
+| 10 | Y = E2 |
+| 11 | Y = E3 |
+
+Expression booléenne : **Y = S1' S0' E0 + S1' S0 E1 + S1 S0' E2 + S1 S0 E3**.
+
+Le VHDL utilise une affectation sélectionnée. Le banc parcourt les 16 mots de données possibles et les quatre codes de sélection, soit 64 cas. L’extension 8:1 utilise trois bits de sélection et vérifie les huit entrées possibles. Les deux tests réussissent.
+
+![Chronogramme Vivado du multiplexeur 4:1 et de l’extension 8:1](exercices_1_4/screenshots/ex1_mux.jpg)
+
+## Exercice 2 — Additionneurs
+
+Table de vérité de l’additionneur complet :
+
+| A | B | Cin | S | Cout |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 0 |
+| 0 | 1 | 0 | 1 | 0 |
+| 0 | 1 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 1 | 0 |
+| 1 | 0 | 1 | 0 | 1 |
+| 1 | 1 | 0 | 0 | 1 |
+| 1 | 1 | 1 | 1 | 1 |
+
+Équations : **S = A XOR B XOR Cin** et **Cout = (A AND B) OR (Cin AND (A XOR B))**.
+
+L’additionneur 4 bits est constitué de quatre additionneurs complets en cascade. La retenue de chaque rang alimente le rang suivant. Les cinq couples testés sont 7+1, 15+1, 10+5, 15+15 et 6+9+Cin(1); ils couvrent la propagation sur plusieurs bits et la retenue finale. Les huit cas de l’additionneur complet et les cinq cas du circuit 4 bits sont validés.
+
+![Chronogramme Vivado des additionneurs](exercices_1_4/screenshots/ex2_adders.jpg)
+
+## Exercice 3 — Compteurs
+
+Le compteur modulo 16 est un compteur binaire de 4 bits incrémenté sur front montant. Son reset actif à 1 est synchrone. La variante modulo 10 revient à zéro après la valeur 9. L’horloge du banc a une période de 10 ns; le banc vérifie 21 périodes de comptage, le retour modulo 10, le reset et la reprise du comptage.
+
+![Chronogramme Vivado des compteurs modulo 16 et modulo 10](exercices_1_4/screenshots/ex3_counters.jpg)
+
+## Exercice 4 — RAM
+
+Une RAM 16×8 contient 16 cases de 8 bits chacune : 128 bits, soit 16 octets. Quatre bits d’adresse sélectionnent une case. Lorsque WE=1, l’écriture a lieu sur un front montant; lorsque WE=0, la mémoire conserve son contenu. La lecture suit l’adresse sélectionnée.
+
+Le banc écrit et relit les adresses 3, 7, 2 et 15, puis contrôle le maintien des données lorsque WE=0. L’extension 32×16 emploie cinq bits d’adresse et des données de 16 bits; sa capacité est de 512 bits, soit 64 octets. La valeur 0xBEEF est écrite et relue à l’adresse 31. Toutes les vérifications réussissent.
+
+![Chronogramme Vivado des mémoires RAM 16×8 et 32×16](exercices_1_4/screenshots/ex4_ram.jpg)
+
+## Exercice 5 — Processeur élémentaire 8 bits
 
 ## 1. Spécification réalisée
 
@@ -105,3 +169,9 @@ Le banc a validé `LOAD 3`, `ADD 4`, `SUB 5`, `AND 6`, `OR 7`, `STORE 8` et `HAL
 - `Archtitecture_Arm_cortex0_U (1).pdf` : étapes Fetch/Decode/Execute et pipeline, pages 4–5 et 12; instructions arithmétiques/logiques et contrôle de flot, pages 16–25.
 - `architecture_systèmes_puce_2026_UAM (1).pdf` : blocs CPU, PC, IR, commande, accumulateur et UAL, pages 39–50; séparation mémoire programme/données et exercices mémoire, pages 54–56.
 - `TP_vivado_xilinx.pdf` : spécification de l’exercice 5, pages 3–5.
+
+## 10. Chronogramme de simulation
+
+La capture Vivado ci-dessous couvre l’exécution complète du programme de test. Elle présente l’évolution du PC, de l’IR, de l’accumulateur, de la sortie de l’UAL et du signal HALT jusqu’à l’arrêt à 226 ns.
+
+![Chronogramme de simulation Vivado](chronogramme_vivado.jpg)

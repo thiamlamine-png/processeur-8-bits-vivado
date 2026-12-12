@@ -1,0 +1,5 @@
+SIMULATION_STARTED
+PASS RAM16x8: ecritures/lectures aux adresses 3, 7, 2 et 15
+PASS RAM16x8: WE=0 conserve la donnee
+PASS EXTENSION RAM32x16: adresse 31 = 0xBEEF
+SUCCES: exercice 4 valide

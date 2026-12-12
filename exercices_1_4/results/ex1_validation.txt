@@ -1,0 +1,4 @@
+SIMULATION_STARTED
+PASS MUX4: 64 combinaisons data/selection
+PASS MUX8: les 8 selections sont verifiees
+SUCCES: exercice 1 valide

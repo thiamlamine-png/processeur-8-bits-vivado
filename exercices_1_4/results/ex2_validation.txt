@@ -1,0 +1,4 @@
+SIMULATION_STARTED
+PASS ADDITIONNEUR COMPLET: 8 combinaisons
+PASS RIPPLE 4 BITS: 5 couples, propagation verifiee
+SUCCES: exercice 2 valide

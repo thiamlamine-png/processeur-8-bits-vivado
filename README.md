@@ -1,29 +1,30 @@
-# Processeur élémentaire 8 bits
+# TP VHDL / Vivado — exercices 1 à 5
 
-Projet VHDL du sujet « Conception et simulation d’un processeur élémentaire 8 bits ». Le dossier comprend les composants, leur assemblage, un banc d’essai auto-vérifiant, le projet Vivado et le rapport technique.
+Le dossier rassemble les quatre exercices de circuits et mémoires ainsi que le processeur 8 bits de l’exercice 5. Chaque exercice dispose d’un code VHDL et d’un banc de test auto-vérifiant; les simulations ont été validées sous Vivado 2022.2 / XSim.
 
-## Lancer la simulation
+## Rapport à remettre
 
-Ouvrir une invite Vivado 2022.2, se placer dans ce dossier, puis lancer :
+- Rapport_technique.pdf : rapport complet avec explications, résultats et cinq captures de chronogrammes.
+- Rapport_technique.md : version texte correspondante.
 
-```powershell
-vivado -mode batch -source .\run_vivado_sim.tcl
-```
+## Relancer les simulations
 
-Le script ouvre le projet `vivado_project/processeur_8bits.xpr`, compile les sources VHDL 2008, lance XSim et vérifie le fichier résultat produit par le banc. Il renvoie une erreur si une étape échoue ou si un marqueur de validation manque. Le transcript final est écrit dans `validation_transcript.txt`.
+Depuis la racine du dossier, dans Vivado 2022.2 :
 
-## Résultat validé
+    vivado -mode batch -source .\exercices_1_4\run_exercices_1_4.tcl
+    vivado -mode batch -source .\run_vivado_sim.tcl
 
-La simulation a été exécutée sur Vivado 2022.2 / XSim. Les vérifications réussissent pour `LOAD`, `ADD`, `SUB`, `AND`, `OR`, `STORE` et `HALT`. Le processeur termine avec `ACC = 0x07`, `RAM[8] = 0x07` et `PC = 7`; l’arrêt du banc survient à 226 ns. Les messages `PASS` et le résultat final figurent dans `validation_transcript.txt`.
+Le premier script compile et vérifie les exercices 1 à 4. Il écrit le résumé dans exercices_1_4/validation_exercices_1_4.txt et les résultats individuels dans exercices_1_4/results/. Le second ouvre ou crée le projet du processeur, lance XSim et consigne ses résultats dans validation_transcript.txt.
 
-## Contenu
+## Organisation
 
-- `vivado_project/rtl/` : package, PC, ROM, IR, RAM, UAL, accumulateur, unité de commande et processeur assemblé.
-- `vivado_project/sim/tb_cpu8.vhd` : horloge, reset, vérifications des résultats UAL pendant Execute, états des registres après Execute et état final.
-- `run_vivado_sim.tcl` : création ou ouverture du projet, lancement de la simulation et contrôle du résultat.
-- `Rapport_technique.md` : architecture, codage, déroulement et résultats.
-- `validation_transcript.txt` : résumé des contrôles exécutés par XSim.
+- exercices_1_4/exercice1_mux/ : multiplexeurs 4:1 et 8:1, banc de test.
+- exercices_1_4/exercice2_adders/ : additionneur complet et additionneur 4 bits à retenue propagée.
+- exercices_1_4/exercice3_counters/ : compteurs modulo 16 et modulo 10.
+- exercices_1_4/exercice4_ram/ : RAM 16×8 et extension 32×16.
+- exercices_1_4/screenshots/ et exercices_1_4/waves/ : captures Vivado et banques d’ondes.
+- exercices_1_4/vivado_project/tp_exercices_1_4.xpr : projet Vivado des exercices 1 à 4.
+- vivado_project/ : RTL, banc d’essai et projet du processeur 8 bits.
+- chronogramme_vivado.jpg : capture Vivado de l’exécution du processeur.
 
-Les sorties `pc_debug`, `ir_debug`, `acc_debug`, `alu_debug`, `ram8_debug`, `state_debug` et `halted` sont exposées sur le top pour faciliter l’observation des chronogrammes. `state_debug` vaut `00` pour Fetch, `01` pour Decode, `10` pour Execute et `11` pour Halted.
-
-Le projet Vivado utilise la pièce `xc7z010clg400-1` (Zynq-7000, comme l’exemple Arty Z7 du cours). La simulation ne dépend pas des broches de la carte; aucun fichier de contraintes ni bitstream n’est nécessaire pour le sujet.
+Le processeur termine le programme de test avec ACC = 0x07, RAM[8] = 0x07, PC = 7 et HALT actif. Le sujet exige une simulation comportementale et ne demande pas de bitstream ni de brochage.

@@ -1,0 +1,27 @@
+=== tb_mux ===
+SIMULATION_STARTED
+PASS MUX4: 64 combinaisons data/selection
+PASS MUX8: les 8 selections sont verifiees
+SUCCES: exercice 1 valide
+
+=== tb_adders ===
+SIMULATION_STARTED
+PASS ADDITIONNEUR COMPLET: 8 combinaisons
+PASS RIPPLE 4 BITS: 5 couples, propagation verifiee
+SUCCES: exercice 2 valide
+
+=== tb_counters ===
+SIMULATION_STARTED
+PASS COMPTEUR MOD16: sequence testee sur 21 periodes
+PASS COMPTEUR MOD10: retour a zero verifie
+PASS RESET SYNCHRONE: retour a zero puis reprise
+SUCCES: exercice 3 valide
+
+=== tb_ram ===
+SIMULATION_STARTED
+PASS RAM16x8: ecritures/lectures aux adresses 3, 7, 2 et 15
+PASS RAM16x8: WE=0 conserve la donnee
+PASS EXTENSION RAM32x16: adresse 31 = 0xBEEF
+SUCCES: exercice 4 valide
+
+SIMULATION_SUCCESS: exercices 1 a 4

@@ -1,0 +1,5 @@
+SIMULATION_STARTED
+PASS COMPTEUR MOD16: sequence testee sur 21 periodes
+PASS COMPTEUR MOD10: retour a zero verifie
+PASS RESET SYNCHRONE: retour a zero puis reprise
+SUCCES: exercice 3 valide
