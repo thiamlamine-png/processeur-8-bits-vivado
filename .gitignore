@@ -1,0 +1,15 @@
+# Vivado-generated artifacts
+.Xil/
+*.jou
+*.log
+*.wdb
+*.pb
+*.str
+*.bit
+*.ltx
+*.runs/
+*.cache/
+*.hw/
+*.sim/
+*.gen/
+*.ip_user_files/
